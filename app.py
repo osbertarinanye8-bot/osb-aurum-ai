@@ -9,7 +9,7 @@ lock=threading.Lock()
 
 def candles(granularity,count=120):
     ws=websocket.create_connection(
-        f"wss://ws.derivws.com/websockets/v3?app_id={APP_ID}",timeout=20)
+        "wss://api.derivws.com/trading/v1/options/ws/public",timeout=20)
     ws.send(json.dumps({"ticks_history":SYMBOL,"style":"candles",
         "granularity":granularity,"count":count,"end":"latest"}))
     while True:
@@ -178,6 +178,7 @@ EMA20: ${t.ema20} | EMA50: ${t.ema50} | ATR: ${t.atr}</p></div>`}
 async function load(){
  try{
   let s=await(await fetch('/api')).json();
+  if(s.error){setup.innerHTML='Data error: '+s.error;return}
   price.textContent='XAUUSD '+s.price;
   upd.textContent='Updated '+s.updated+' | Sweep: '+s.sweep+' | Score: '+s.score+'/100';
   cards.innerHTML=card(s.daily)+card(s.h4)+card(s.m15);
